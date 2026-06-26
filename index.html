@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perricci Serramenti — Strategia &amp; Piano dei funnel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#22303f; --muted:#6b7785; --paper:#fbfcfd; --bg:#eaeef2;
+    --line:#e1e7ed; --line2:#c7d2dd;
+    --blu:#2f5d8a; --blu-soft:#e9f0f7; --blu-line:#c4d8e9;
+    --amber:#bb6b2c; --amber-soft:#f8efe4; --amber-line:#ebd5b8;
+    --teal:#3d7d70; --teal-soft:#e7f1ef; --teal-line:#c2dcd5;
+    --gold:#b08d57;
+    --serif:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.72;font-size:16px;-webkit-font-smoothing:antialiased}
+  .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid var(--line2);padding:10px 18px}
+  .bar .grow{flex:1} .bar small{color:var(--muted);font-size:13px}
+  button{font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:8px;padding:7px 12px;cursor:pointer;line-height:1}
+  button:hover{background:#f3f6f9} button.pdf{border-color:var(--blu);color:#fff;background:var(--blu);font-weight:600} button.pdf:hover{background:#264c72}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#bdc4cc;margin-right:6px;vertical-align:1px} .dot.on{background:var(--teal)}
+  .page{max-width:880px;margin:24px auto 80px;background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.06)} .page:focus{outline:none}
+  .wrap{padding:0 64px 40px}
+  .cover{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:64px;border-bottom:1px solid var(--line);position:relative;background:radial-gradient(120% 80% at 100% 0%, var(--blu-soft) 0%, rgba(233,240,247,0) 44%),radial-gradient(120% 80% at 0% 100%, var(--teal-soft) 0%, rgba(231,241,239,0) 40%);}
+  .cover .kick{font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--blu);font-weight:600}
+  .cover .rule{width:54px;height:2px;background:var(--gold);margin:18px 0 22px}
+  .cover h1{font-family:var(--serif);font-weight:500;font-size:58px;line-height:1.0;margin:0;letter-spacing:.3px}
+  .cover .tag{font-family:var(--serif);font-style:italic;font-size:23px;color:var(--ink);margin:16px 0 0;font-weight:400}
+  .cover .who{margin-top:34px;font-size:14px;color:var(--muted)}
+  nav.toc{position:sticky;top:47px;z-index:10;background:#f6f9fc;border-bottom:1px solid var(--line2);padding:8px 64px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 16px}
+  nav.toc a{color:var(--muted);text-decoration:none} nav.toc a:hover{color:var(--blu)}
+  .parthead{padding:40px 0 8px;margin-top:8px;scroll-margin-top:92px}
+  .parthead .plabel{font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:600}
+  .parthead h2{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.04;margin:.1em 0 .05em}
+  .parthead .psub{font-family:var(--serif);font-style:italic;font-size:21px;margin:0}
+  .blu-accent .plabel,.blu-accent h2{color:var(--blu)} .blu-accent .psub{color:#27557f}
+  .amber-accent .plabel,.amber-accent h2{color:var(--amber)} .amber-accent .psub{color:#9a571f}
+  .teal-accent .plabel,.teal-accent h2{color:var(--teal)} .teal-accent .psub{color:#326a5e}
+  .blu-accent .pbar{height:3px;background:var(--blu);width:64px;margin:.5em 0 0}
+  .amber-accent .pbar{height:3px;background:var(--amber);width:64px;margin:.5em 0 0}
+  .teal-accent .pbar{height:3px;background:var(--teal);width:64px;margin:.5em 0 0}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin:2.2em 0 .2em;color:var(--muted)}
+  h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:1.15em 0 .1em}
+  h3 .nb{color:var(--gold);font-size:16px;margin-right:.25em}
+  p{margin:.55em 0} em{color:#54606c} strong{font-weight:600} .soft{color:var(--muted)}
+  ol.hier{margin:.4em 0 .2em;padding-left:1.1em} ol.hier li{margin:.3em 0}
+  ul.steps{margin:.4em 0;padding-left:0;list-style:none;counter-reset:s}
+  ul.steps li{position:relative;padding:4px 0 4px 34px;margin:.2em 0;border-bottom:1px dotted var(--line2)}
+  ul.steps li:last-child{border-bottom:0}
+  ul.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;color:#fff}
+  .amber-accent ul.steps li::before{background:var(--amber)} .teal-accent ul.steps li::before{background:var(--teal)}
+  table{width:100%;border-collapse:collapse;margin:1em 0;font-size:13.5px}
+  th,td{border:1px solid var(--line2);padding:9px 11px;vertical-align:top;text-align:left} th{font-weight:600;font-family:var(--sans)}
+  .blu-accent th{background:var(--blu-soft)} .amber-accent th{background:var(--amber-soft)} .teal-accent th{background:var(--teal-soft)}
+  tbody tr:nth-child(even) td{background:#fdfefe}
+  .campaign-intro{border-radius:12px;padding:16px 22px;margin:14px 0 18px;font-size:14.5px}
+  .amber-accent .campaign-intro{background:var(--amber-soft);border:1px solid var(--amber-line)}
+  .teal-accent .campaign-intro{background:var(--teal-soft);border:1px solid var(--teal-line)}
+  .blu-accent .campaign-intro{background:var(--blu-soft);border:1px solid var(--blu-line)}
+  .pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;color:#fff;border-radius:20px;padding:3px 11px;margin:3px 6px 3px 0}
+  .pill.amber{background:var(--amber)} .pill.teal{background:var(--teal)} .pill.blu{background:var(--blu)}
+  .note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--line2);padding:6px 14px;margin:1em 0}
+  .lead{font-size:15.5px}
+  .foot{margin-top:36px;padding:18px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+  @media print{@page{margin:14mm} .bar,nav.toc{display:none} body{background:#fff} .page{box-shadow:none;border:0;margin:0;max-width:none} .wrap{padding:0} .cover{min-height:0;padding:28mm 0 16mm;page-break-after:always;border-bottom:0} .cover h1{font-size:54px} .part{page-break-before:always} table,tr,td,th,.campaign-intro,ul.steps li{break-inside:avoid} h2,h3{break-after:avoid} *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @media(max-width:720px){.wrap,nav.toc{padding-left:24px;padding-right:24px}.cover{padding:40px 24px}.cover h1{font-size:42px}.parthead h2{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="edit" onclick="toggleEdit()"><span id="editlbl">Modifica attiva</span></button>
+  <button class="pdf" onclick="window.print()">🖨️ Stampa / Salva PDF</button>
+  <button onclick="save()">Salva</button>
+  <button onclick="dl()">Scarica copia</button>
+  <button onclick="reset()">Ripristina</button>
+  <span class="grow"></span>
+  <small><span id="dot" class="dot on"></span><span id="status">documento di presentazione · clicca nel testo per modificare · “Stampa / Salva PDF” per esportare</span></small>
+</div>
+
+<article class="page" id="doc" contenteditable="true" spellcheck="false">
+  <section class="cover">
+    <div class="kick">Strategia &amp; Piano dei funnel</div>
+    <div class="rule"></div>
+    <h1>Perricci Serramenti</h1>
+    <p class="tag">In un mercato dove tutti promettono, l'unico che ti dimostra a chi ti stai affidando — prima di chiederti un euro.</p>
+    <p class="who">Verona &amp; Forlì-Cesena · Giugno 2026 · la strategia (punti 1–11) + come la mettiamo in campo · sostituzione serramenti in PVC</p>
+  </section>
+
+  <nav class="toc">
+    <a href="#strategia">La strategia · 1–11</a>
+    <a href="#f1">Funnel 1 · Il sopralluogo</a>
+    <a href="#f2">Funnel 2 · La brochure</a>
+  </nav>
+
+  <div class="wrap">
+
+  <!-- ============================================================ -->
+  <!-- ===================== STRATEGIA (ONBOARDING) =============== -->
+  <!-- ============================================================ -->
+  <section class="part blu-accent" id="strategia">
+    <div class="parthead">
+      <p class="plabel">La strategia</p>
+      <h2>Chi compra, perché, e perché da voi</h2>
+      <p class="psub">Una linea — il PVC — e un cliente: chi vuole cambiare le finestre ma non sa a chi affidarsi.</p>
+      <div class="pbar"></div>
+    </div>
+
+    <p class="lead">Il prodotto, ormai, è quasi uguale per tutti: la finestra buona ce l'hanno (quasi) tutti. Per questo non si vende la finestra — si vende quello che gli altri non sanno dare: <strong>la posa fatta come si deve, una garanzia vera, e qualcuno che resta</strong>. E lo si <em>dimostra</em>, perché in un mercato dove tutti promettono, vince chi fa vedere prima. Questa è la base da cui nasceranno tutti i video.</p>
+
+    <p class="kicker">La strategia · punti 1–11</p>
+
+    <h3><span class="nb">1.</span> Il problema (e quale conta di più)</h3>
+    <p>Il problema vero, quello che fa muovere il cliente, è uno: <strong>le finestre non tengono più.</strong> La maniglia non chiude più di scatto, e anche a finestra chiusa, se passi la mano sul bordo, senti l'aria entrare. Da lì scende tutto il resto — ma non tutto pesa uguale. In ordine di forza:</p>
+    <ol class="hier">
+      <li><strong>Spifferi: le finestre non chiudono e lasciano passare l'aria.</strong> È questo che gli fa dire «ora le cambio».</li>
+      <li><strong>Freddo in casa e bolletta più alta.</strong> D'inverno il riscaldamento gira e la stanza resta fredda lo stesso.</li>
+      <li><strong>Condensa la mattina.</strong> Il vetro bagnato all'alba, l'alone d'umido sul muro sotto la finestra: fastidioso, e fa un po' paura.</li>
+      <li><strong>Rumore della strada.</strong> C'è, ma è secondario: lo riconosce se glielo nomini, però non è ciò che lo fa muovere. Si usa come rinforzo, mai come gancio.</li>
+    </ol>
+    <p>Il copy parte sempre dallo spiffero, e tiene gli altri come rincalzo.</p>
+
+    <h3><span class="nb">2.</span> A chi parliamo</h3>
+    <p>Coppie — giovani e mature — nelle province di Verona e Forlì-Cesena e in quelle confinanti, proprietari di una casa con finestre di trent'anni e più, che ristrutturano un pezzo alla volta: prima le finestre, poi la caldaia, poi il resto. Convivono ogni giorno con le finestre che non tengono. A questo si aggiunge un budget non illimitato e nessuno strumento per giudicare chi hanno davanti. Il giovane vuole "fare l'affare" e capire cosa compra; il maturo sa che è l'ultimo cambio finestre della vita, lo lascerà ai figli, e teme di restare solo dopo. Sotto, tutti e due <strong>comprano la persona</strong>, non la finestra.</p>
+
+    <h3><span class="nb">3.</span> La temperatura → caldo, ma non sa a chi affidarsi</h3>
+    <p>Ha già deciso che le finestre si cambiano: non va convinto del bisogno. Ma è una spesa importante — diecimila euro, una volta nella vita — su una cosa che non sa valutare. Quello che lo ferma non è "se" farlo: è <strong>a chi affidarsi</strong>, per fare la scelta giusta per sé e per la famiglia senza sbagliare persona. Il fatto che ogni ditta gli dica il contrario dell'altra non fa che peggiorare il dubbio. Quindi il messaggio non lo convince a comprare: lo aiuta a <em>scegliere bene a chi affidarsi</em>. Il tono non è quello del venditore che promette e incalza — è quello di chi gli mette davanti un dato e un certificato e lo lascia decidere. Meno entusiasmo, più prove.</p>
+
+    <h3><span class="nb">4.</span> Cosa ha già provato (e quanto è vicino a decidere)</h3>
+    <p>Due strade, che dicono quanto è pronto a comprare. La prima: <strong>tamponare</strong> — paraspifferi, tende pesanti, il maglione in casa. È un'altra cosa rispetto a cambiare le finestre: chi è qui convive ancora col problema, è <em>più indietro</em>, va accompagnato a decidere. La seconda: <strong>farsi tre o quattro preventivi</strong> da altri serramentisti — la nostra stessa strada. Chi è qui ha già deciso di cambiare e sta scegliendo <em>il fornitore</em>: è il più vicino a comprare, parla già di misure, prezzi, anni di garanzia, e confronta. È a lui che parla, per primo, il funnel del sopralluogo.</p>
+
+    <h3><span class="nb">5.</span> Cosa lo blocca</h3>
+    <p>Un blocco sopra tutti: <strong>«a chi mi affido?»</strong> — la paura di sbagliare persona su una spesa che fai una volta sola. Sotto, lo alimentano: la <strong>paura di farsi fregare</strong> (il prezzo che gonfia dopo il sopralluogo, la garanzia "a vita" che si scopre vuota, il dubbio sul "PVC scadente"); la <strong>confusione</strong> dei tre preventivi che dicono cose opposte; la <strong>paura del cantiere</strong> in casa; e il <strong>prezzo</strong> — siamo leggermente più cari, quindi il "perché vale" deve arrivare prima del numero.</p>
+
+    <h3><span class="nb">6.</span> Cosa desidera davvero</h3>
+    <p>Prima di tutto, <strong>finestre che tengono</strong>: che chiudono di scatto, che non lasciano passare l'aria dai bordi, col vetro asciutto la mattina e il rumore della strada attutito. Poi spendere bene <strong>una volta sola</strong> — è l'ultimo cambio finestre della vita, non vuole rifarlo né ripensarci. La sensazione di aver scelto <strong>da furbo, non da fregato</strong>: di aver capito, per una volta, cosa stava comprando. E <strong>qualcuno che c'è anche dopo</strong>: non un numero che squilla a vuoto, ma la stessa faccia, fra dieci anni, se serve. Per il maturo, sotto tutto: lasciare ai figli una casa fatta bene.</p>
+
+    <h3><span class="nb">7.</span> Perché ha il problema, e perché i rimedi non bastano</h3>
+    <p><strong>Perché ce l'ha:</strong> le finestre vecchie non tengono più — guarnizioni indurite, profili senza tenuta, vetro singolo → l'aria entra dai bordi, il freddo passa, la mattina il vetro condensa. Ogni inverno un po' peggio. <strong>Perché i rimedi non bastano:</strong> il mercato è quasi tutto uguale, ma ognuno se lo vende come unico inventando miti — il triplo vetro miracoloso, la garanzia a vita. Così il cliente non riesce a distinguere e sceglie sul prezzo, o rimanda. E il prezzo basso nasconde il rischio vero: <strong>quasi tutto di una finestra dipende da come è montata</strong>, ed è la prima cosa che il low-cost taglia. Il risultato concreto: prende la finestra più economica, gliela montano di fretta, e si ritrova peggio di prima — la finestra nuova chiusa male isola meno della vecchia e gli riempie i muri di muffa. Ha pagato per risolvere e si è preso in casa un problema più grande.</p>
+
+    <h3><span class="nb">8.</span> Cosa serve davvero, e cosa abbiamo di diverso</h3>
+    <p><strong>Cosa serve davvero:</strong> non "la finestra più tecnica" né il triplo vetro, ma la finestra <em>giusta per la tua casa</em>, posata da chi è davvero certificato, con una garanzia scritta e qualcuno che resta. E serve un consulente senza secondi fini: <strong>noi non siamo produttori</strong> — non ti vendiamo quello che abbiamo in magazzino, ti diamo quello che serve a te. <strong>Cosa abbiamo di diverso, dimostrato non dichiarato:</strong> il sopralluogo studia la tua casa (dove batte il sole, da dove entra il freddo) → da lì un preventivo chiaro <em>coi dati scritti</em> → la posa di un posatore di cui ti mostriamo il certificato <strong>prima</strong> che tu firmi → tre date di assistenza già fissate e una garanzia reale, componente per componente, a contratto. Il "diverso" non è dire "siamo bravi": è metterti la prova sul tavolo prima che tu paghi un euro.</p>
+
+    <h3><span class="nb">9.</span> Perché noi</h3>
+    <table>
+      <thead><tr><th>La leva</th><th>Cosa significa per te (e cosa ti risparmi)</th><th>Il beneficio del beneficio</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Non siamo produttori</strong></td><td>ti diamo la finestra giusta per casa tua, non quella che dobbiamo vendere: non ti rifilano il triplo vetro che non ti serve</td><td>paghi per ciò che ti serve davvero, e ti fidi di chi non ha un secondo fine</td></tr>
+        <tr><td><strong>Il certificato del posatore, mostrato prima della firma</strong></td><td>la finestra tiene davvero — zero spifferi, niente muffa da posa fatta di fretta</td><td>te ne dimentichi per vent'anni: la casa fa il suo lavoro e basta</td></tr>
+        <tr><td><strong>La garanzia reale, scritta pezzo per pezzo</strong> (non "a vita" su nulla)</td><td>sai esattamente cosa è coperto e per quanto, invece di scoprire le clausole quando si rompe</td><td>non resti solo col problema in mano: la promessa è nero su bianco</td></tr>
+        <tr><td><strong>Ci siamo anche dopo</strong> (assistenza da 25 anni, tre date di controllo già fissate)</td><td>se un domani serve qualcosa trovi una faccia, non un centralino spento</td><td>l'ultimo investimento della tua casa è in mani che restano — quelle che lascerai ai tuoi figli</td></tr>
+        <tr><td><strong>I fatti al posto delle promesse</strong> (i dati di isolamento, le recensioni, il certificato in mano)</td><td>decidi sui numeri, non sulle chiacchiere di chi alza la voce</td><td>esci dal dubbio "a chi mi affido" da furbo, non da fregato</td></tr>
+      </tbody>
+    </table>
+
+    <h3><span class="nb">10.</span> L'offerta</h3>
+    <p>Due porte d'ingresso, diverse per chi è pronto e per chi vuole ancora capire: il <strong>sopralluogo gratuito</strong> a casa (Funnel 1) e la <strong>brochure</strong> da leggere con calma (Funnel 2). Il prezzo è premium e non si abbassa: è più alto, e c'è un motivo concreto — <em>paghi una posa fatta bene che tiene vent'anni invece di doverla rifare tra cinque, e paghi un'azienda che tra dieci anni è ancora qui a risponderti</em>. Non "costiamo di più": sei furbo, non povero — il prezzo nudo lo ripaghi due volte quando devi rifare il lavoro. La rata, se serve, spalma la spesa; non è l'argomento di vendita. E la pratica della detrazione la gestiamo noi, come servizio: ti diciamo prima se ne hai diritto e ti seguiamo, perché tu non la perda per un errore.</p>
+
+    <h3><span class="nb">11.</span> Perché farlo adesso</h3>
+    <p>Una leva sola, ed è vera: <strong>il 2026 è l'ultimo anno con la detrazione piena al 50%</strong> sull'abitazione principale — dall'anno prossimo si scende. E conta la spesa chiusa entro l'anno, quindi tra preventivo, produzione e posa il tempo per partire è adesso. Non è una pressione, è un fatto: lo presentiamo nel nostro modo — <em>"ti diciamo prima se ne hai diritto e ti gestiamo la pratica, perché tu non la perda per un errore"</em> — affiancato dalla stagione, che spinge da sola: l'inverno arriva, e ogni stagione con le finestre vecchie è una stagione di spifferi che potevi toglierti.</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- =============== FUNNEL 1 — SOPRALLUOGO ===================== -->
+  <!-- ============================================================ -->
+  <section class="part amber-accent" id="f1">
+    <div class="parthead">
+      <p class="plabel">Funnel 1 · Candidatura diretta</p>
+      <h2>Il sopralluogo</h2>
+      <p class="psub">Per chi è già pronto a scegliere il fornitore: lo aggancia e lo porta a casa tua.</p>
+      <div class="pbar"></div>
+    </div>
+
+    <div class="campaign-intro">
+      <p style="margin:.2em 0">Soglia d'azione alta: chi clicca chiede già il sopralluogo, quindi è un contatto <strong>profilato</strong>. È il funnel che parla a chi ha già i preventivi in mano e sta decidendo a chi affidarsi. <strong>3 video</strong> (talking-head del titolare, registro esperto-calmo: «compri la persona» è il cuore del posizionamento) — i testi si scrivono in un secondo momento.</p>
+    </div>
+
+    <p class="kicker">Come funziona, passo per passo</p>
+    <ul class="steps">
+      <li><strong>Video</strong> (×3) che smontano un mito del mercato e portano alla richiesta.</li>
+      <li><strong>Modulo Facebook</strong> «richiedi il sopralluogo gratuito».</li>
+      <li><strong>Chiamata</strong> al contatto e fissaggio del sopralluogo.</li>
+      <li><strong>Sopralluogo a casa</strong>: si studia la casa e si porta la "previsione" (la fascia di prezzo).</li>
+      <li><strong>Preventivo</strong> presentato in un secondo appuntamento, e chiusura.</li>
+    </ul>
+
+    <p class="kicker">I 3 video (angoli)</p>
+    <p>
+      <span class="pill amber">1 · Il triplo vetro</span>
+      <span class="pill amber">2 · Il certificato del posatore (mostrato prima di firmare)</span>
+      <span class="pill amber">3 · La garanzia reale, non "a vita"</span>
+    </p>
+    <p class="soft">Ogni video prende un mito, lo smonta con un fatto e riporta sulla terra ferma; una sola leva "perché adesso".</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- =================== FUNNEL 2 — BROCHURE ==================== -->
+  <!-- ============================================================ -->
+  <section class="part teal-accent" id="f2">
+    <div class="parthead">
+      <p class="plabel">Funnel 2 · Lead magnet</p>
+      <h2>La brochure</h2>
+      <p class="psub">Per chi vuole ancora capire: lo nutre e fa girare il vostro nome nella zona.</p>
+      <div class="pbar"></div>
+    </div>
+
+    <div class="campaign-intro">
+      <p style="margin:.2em 0">Soglia d'azione bassa: non chiede un appuntamento, chiede di <em>leggere</em> — così entra una mole più ampia di contatti e la brochure circola (la gente la guarda, la condivide). È il funnel che fa l'opposto di tutti: invece di promettere, <strong>fa vedere</strong>. <strong>3 video</strong> (stesso volto e tono del Funnel 1) — i testi si scrivono in un secondo momento.</p>
+    </div>
+
+    <p class="kicker">Come funziona, passo per passo</p>
+    <ul class="steps">
+      <li><strong>Video</strong> (×3) che incuriosiscono e portano a scaricare.</li>
+      <li><strong>Modulo Facebook</strong> «scarica la brochure» (dentro: un caso vero e i criteri per scegliere bene il serramentista).</li>
+      <li><strong>Lead</strong> raccolto e <strong>chiamata</strong>.</li>
+      <li>Da qui in poi, <strong>stessa strada del Funnel 1</strong>: sopralluogo → preventivo → chiusura.</li>
+    </ul>
+
+    <p class="kicker">I 3 video (angoli)</p>
+    <p>
+      <span class="pill teal">1 · Tutti promettono, nessuno ti fa vedere</span>
+      <span class="pill teal">2 · Tre preventivi, tre versioni diverse</span>
+      <span class="pill teal">3 · A chi affidi la casa per i prossimi vent'anni?</span>
+    </p>
+
+    <p class="kicker">Un asset a parte: la landing</p>
+    <p class="note">Oltre ai due funnel produciamo <strong>1 landing page</strong> (la pagina che raccoglie posizionamento, prove e recensioni). Non entra nel funnel a pagamento — che gira sui moduli di Facebook — ma resta un asset utile (organico, Google, futuri test).</p>
+
+    <p class="foot">Perricci Serramenti · Verona &amp; Forlì-Cesena — Strategia &amp; Piano dei funnel · 1–11 + 2 funnel (6 video da produrre) + 1 landing · Giugno 2026</p>
+  </section>
+
+  </div><!-- /wrap -->
+</article>
+
+<script>
+  var KEY='presentazione_perricci_strategia_campagna_v2', doc=document.getElementById('doc');
+  function setStatus(t,on){var s=document.getElementById('status'),d=document.getElementById('dot'); if(s)s.textContent=t; if(d)d.className='dot'+(on?' on':'');}
+  try{var saved=localStorage.getItem(KEY); if(saved){doc.innerHTML=saved; setStatus('ripreso da copia locale salvata',true);}}catch(e){}
+  var t; doc.addEventListener('input',function(){clearTimeout(t); t=setTimeout(function(){try{localStorage.setItem(KEY,doc.innerHTML); setStatus('salvato in locale ✓',true);}catch(e){setStatus('modifiche in pagina (salva su file per conservarle)',false);}},600);});
+  function toggleEdit(){var on=doc.isContentEditable; doc.contentEditable=(!on); document.getElementById('editlbl').textContent=on?'Sola lettura':'Modifica attiva'; setStatus(on?'sola lettura':'modifica attiva — clicca nel testo e scrivi', on?true:false);}
+  function fullHTML(){return '<!DOCTYPE html>\n'+document.documentElement.outerHTML;}
+  function dl(){var b=new Blob([fullHTML()],{type:'text/html;charset=utf-8'}),a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Perricci Serramenti — Strategia e Piano funnel.html'; a.click(); setStatus('copia scaricata ✓',true);}
+  async function save(){ if(window.showSaveFilePicker){try{var h=await window.showSaveFilePicker({suggestedName:'Perricci Serramenti — Strategia e Piano funnel.html',types:[{description:'HTML',accept:{'text/html':['.html']}}]}); var w=await h.createWritable(); await w.write(fullHTML()); await w.close(); setStatus('salvato su file ✓',true); return;}catch(e){if(e&&e.name==='AbortError'){return;}}} dl(); }
+  function reset(){if(confirm('Ripristinare il testo originale? Le modifiche locali non salvate su file andranno perse.')){try{localStorage.removeItem(KEY);}catch(e){} location.reload();}}
+</script>
+</body>
+</html>
